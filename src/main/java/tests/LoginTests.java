@@ -10,9 +10,9 @@ public class LoginTests extends BaseTest {
 
     @Test
     public void validLoginTest() {
-        // Login with valid credentials
-        LoginPage loginPage = new LoginPage(driver);
 
+        // Login and navigate to Inventory page
+        LoginPage loginPage = new LoginPage(driver);
         loginPage.enterUsername("standard_user");
         loginPage.enterPassword("secret_sauce");
         loginPage.clickLogin();
