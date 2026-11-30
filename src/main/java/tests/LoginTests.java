@@ -10,7 +10,7 @@ public class LoginTests extends BaseTest {
 
     @Test
     public void validLoginTest() {
-
+        // Login with valid credentials
         LoginPage loginPage = new LoginPage(driver);
 
         loginPage.enterUsername("standard_user");
