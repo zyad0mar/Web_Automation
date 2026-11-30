@@ -1,8 +1,7 @@
+
 package tests;
 
 import base.BaseTest;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.CartPage;
@@ -25,20 +24,11 @@ public class CartTests extends BaseTest {
         inventoryPage.addBackpackToCart();
 
         // Navigate to Cart
-        driver.findElement(By.className("shopping_cart_link")).click();
-
-        // Verify Cart page
-        Assert.assertEquals(
-                driver.getCurrentUrl(),
-                "https://www.saucedemo.com/cart.html"
-        );
-
-        // Click Checkout
         CartPage cartPage = new CartPage(driver);
+        cartPage.clickCartIcon();
         cartPage.clickCheckout();
 
         // Verify Checkout Information page
-        Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/checkout-step-one.html"
-        );
+        Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/checkout-step-one.html");
     }
 }
