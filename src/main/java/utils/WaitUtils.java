@@ -14,20 +14,16 @@ public class WaitUtils {
 
     public WaitUtils(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigReader.timeout));
     }
 
-
     public WebElement waitForElementToBeVisible(By locator) {
-
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(locator)
         );
     }
 
-
     public WebElement waitForElementToBeClickable(By locator) {
-
         return wait.until(
                 ExpectedConditions.elementToBeClickable(locator)
         );
