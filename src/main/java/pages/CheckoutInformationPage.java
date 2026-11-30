@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import utils.WaitUtils;
 
 public class CheckoutInformationPage extends WaitUtils {
@@ -20,17 +21,32 @@ public class CheckoutInformationPage extends WaitUtils {
 
     // Enter first name
     public void enterFirstName(String firstName) {
-        waitForElementToBeVisible(firstNameField).sendKeys(firstName);
+
+        WebElement field = waitForElementToBeVisible(firstNameField);
+        if (!field.getAttribute("value").isEmpty()) {
+            field.clear();
+        }
+        field.sendKeys(firstName);
     }
 
     // Enter last name
     public void enterLastName(String lastName) {
-        waitForElementToBeVisible(lastNameField).sendKeys(lastName);
+
+        WebElement field = waitForElementToBeVisible(lastNameField);
+        if (!field.getAttribute("value").isEmpty()) {
+            field.clear();
+        }
+        field.sendKeys(lastName);
     }
 
     // Enter postal code
     public void enterPostalCode(String postalCode) {
-        waitForElementToBeVisible(postalCodeField).sendKeys(postalCode);
+
+        WebElement field = waitForElementToBeVisible(postalCodeField);
+        if (!field.getAttribute("value").isEmpty()) {
+            field.clear();
+        }
+        field.sendKeys(postalCode);
     }
 
     // Click Continue button
@@ -66,21 +82,6 @@ public class CheckoutInformationPage extends WaitUtils {
 
     public boolean isCancelButtonDisplayed() {
         return waitForElementToBeVisible(cancelButton).isDisplayed();
-    }
-
-    public boolean isFirstNameEmpty() {
-        return waitForElementToBeVisible(firstNameField)
-                .getAttribute("value").isEmpty();
-    }
-
-    public boolean isLastNameEmpty() {
-        return waitForElementToBeVisible(lastNameField)
-                .getAttribute("value").isEmpty();
-    }
-
-    public boolean isPostalCodeEmpty() {
-        return waitForElementToBeVisible(postalCodeField)
-                .getAttribute("value").isEmpty();
     }
 
     public CheckoutInformationPage(WebDriver driver) {

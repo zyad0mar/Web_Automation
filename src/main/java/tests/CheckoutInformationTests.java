@@ -13,20 +13,9 @@ public class CheckoutInformationTests extends BaseTest {
     // Verify Checkout Information Page Elements
     @Test
     public void verifyCheckoutInformationPage() {
-        // Login
-        LoginPage loginPage = new LoginPage(driver);
-        loginPage.enterUsername("standard_user");
-        loginPage.enterPassword("secret_sauce");
-        loginPage.clickLogin();
 
-        // Add product to cart
-        InventoryPage inventoryPage = new InventoryPage(driver);
-        inventoryPage.addBackpackToCart();
-
-        // Navigate to Cart
-        CartPage cartPage = new CartPage(driver);
-        cartPage.clickCartIcon();
-        cartPage.clickCheckout();
+        // Navigate to Checkout Information Page
+        navigateToCheckoutInformation();
 
         CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
 
@@ -50,6 +39,43 @@ public class CheckoutInformationTests extends BaseTest {
 
         Assert.assertTrue(checkoutInformationPage.isCancelButtonDisplayed());
         System.out.println("Cancel Button: Passed");
+    }
 
+    // Verify Checkout Information with Valid Data
+    @Test
+    public void verifyCheckoutWithValidData() {
+
+        // Navigate to Checkout Information Page
+        navigateToCheckoutInformation();
+
+        // Enter Valid Checkout Information
+        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
+        checkoutInformationPage.enterFirstName("Alex");
+        checkoutInformationPage.enterLastName("Mercer");
+        checkoutInformationPage.enterPostalCode("94105");
+        // Continue to Checkout Overview
+        checkoutInformationPage.clickContinue();
+
+        Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/checkout-step-two.html");
+        System.out.println("Checkout Overview Navigation: Passed");
+    }
+
+    // Navigate to Checkout Information Page
+    private void navigateToCheckoutInformation() {
+
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLogin();
+
+        // Add product to cart
+        InventoryPage inventoryPage = new InventoryPage(driver);
+        inventoryPage.addBackpackToCart();
+
+        // Navigate to Cart
+        CartPage cartPage = new CartPage(driver);
+        cartPage.clickCartIcon();
+        cartPage.clickCheckout();
     }
 }
