@@ -1,4 +1,55 @@
 package tests;
 
-public class CheckoutInformationTests {
+import base.BaseTest;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+import pages.CartPage;
+import pages.CheckoutInformationPage;
+import pages.InventoryPage;
+import pages.LoginPage;
+
+public class CheckoutInformationTests extends BaseTest {
+
+    // Verify Checkout Information Page Elements
+    @Test
+    public void verifyCheckoutInformationPage() {
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLogin();
+
+        // Add product to cart
+        InventoryPage inventoryPage = new InventoryPage(driver);
+        inventoryPage.addBackpackToCart();
+
+        // Navigate to Cart
+        CartPage cartPage = new CartPage(driver);
+        cartPage.clickCartIcon();
+        cartPage.clickCheckout();
+
+        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
+
+        // Verify Page Title
+        Assert.assertEquals(checkoutInformationPage.getPageTitle(), "Checkout: Your Information");
+        System.out.println("Page Title: Passed");
+
+        // Verify Input Fields
+        Assert.assertTrue(checkoutInformationPage.isFirstNameDisplayed());
+        System.out.println("First Name Field: Passed");
+
+        Assert.assertTrue(checkoutInformationPage.isLastNameDisplayed());
+        System.out.println("Last Name Field: Passed");
+
+        Assert.assertTrue(checkoutInformationPage.isPostalCodeDisplayed());
+        System.out.println("Postal Code Field: Passed");
+
+        // Verify Buttons
+        Assert.assertTrue(checkoutInformationPage.isContinueButtonDisplayed());
+        System.out.println("Continue Button: Passed");
+
+        Assert.assertTrue(checkoutInformationPage.isCancelButtonDisplayed());
+        System.out.println("Cancel Button: Passed");
+
+    }
 }
