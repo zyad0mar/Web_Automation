@@ -20,7 +20,6 @@ public class CheckoutInformationPage extends WaitUtils {
 
     // Checkout information methods
 
-    // Enter first name
     public void enterFirstName(String firstName) {
 
         WebElement field = waitForElementToBeVisible(firstNameField);
@@ -30,7 +29,6 @@ public class CheckoutInformationPage extends WaitUtils {
         field.sendKeys(firstName);
     }
 
-    // Enter last name
     public void enterLastName(String lastName) {
 
         WebElement field = waitForElementToBeVisible(lastNameField);
@@ -40,7 +38,6 @@ public class CheckoutInformationPage extends WaitUtils {
         field.sendKeys(lastName);
     }
 
-    // Enter postal code
     public void enterPostalCode(String postalCode) {
 
         WebElement field = waitForElementToBeVisible(postalCodeField);
@@ -50,17 +47,14 @@ public class CheckoutInformationPage extends WaitUtils {
         field.sendKeys(postalCode);
     }
 
-    // Click Continue button
     public void clickContinue() {
         waitForElementToBeClickable(continueButton).click();
     }
 
-    // Click Cancel button
     public void clickCancel() {
         waitForElementToBeClickable(cancelButton).click();
     }
 
-    // Click Error Dismiss Button
     public void clickErrorDismissButton() {
         waitForElementToBeClickable(errorDismissButton).click();
     }
@@ -69,7 +63,6 @@ public class CheckoutInformationPage extends WaitUtils {
         return driver.findElements(errorMessage).size() > 0 && driver.findElement(errorMessage).isDisplayed();
     }
 
-    // Get page title
     public String getPageTitle() {
         return waitForElementToBeVisible(pageTitle).getText();
     }
@@ -94,7 +87,6 @@ public class CheckoutInformationPage extends WaitUtils {
         return waitForElementToBeVisible(cancelButton).isDisplayed();
     }
 
-    // Get error message
     public String getErrorMessage() {
         return waitForElementToBeVisible(errorMessage).getText();
     }
