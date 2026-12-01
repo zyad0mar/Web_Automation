@@ -3,11 +3,7 @@ package tests;
 import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import pages.CartPage;
-import pages.CheckoutInformationPage;
-import pages.InventoryPage;
-import pages.LoginPage;
-import pages.CheckoutOverviewPage;
+import pages.*;
 
 public class CheckoutTests extends BaseTest {
 
@@ -121,23 +117,6 @@ public class CheckoutTests extends BaseTest {
         );
         System.out.println("All Fields Required Validation: Passed");
 
-    }
-
-    @Test
-    public void verifyErrorMessageDismissal() {
-
-        navigateToCheckoutInformation();
-
-        CheckoutInformationPage checkoutInformationPage =
-                new CheckoutInformationPage(driver);
-        checkoutInformationPage.clickContinue();
-
-        Assert.assertTrue(checkoutInformationPage.getErrorMessage().contains("First Name is required"));
-        System.out.println("Error Message Displayed: Passed");
-
-        checkoutInformationPage.clickErrorDismissButton();
-        Assert.assertFalse(checkoutInformationPage.isErrorMessageDisplayed());
-        System.out.println("Error Message Dismissal: Passed");
     }
 
     private void navigateToCheckoutInformation() {

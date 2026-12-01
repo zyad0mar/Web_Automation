@@ -13,20 +13,12 @@ public class CheckoutInformationPage extends WaitUtils {
 
     private final By continueButton = By.id("continue");
     private final By cancelButton = By.id("cancel");
-<<<<<<< HEAD
-    private final By errorDismissButton = By.cssSelector(".error-button svg.fa-xmark");
-=======
->>>>>>> cfd5a9fdc46c4a61dff389a301ba38367004cf72
 
     private final By pageTitle = By.className("title");
     private final By errorMessage = By.cssSelector("[data-test='error']");
 
     // Checkout information methods
 
-<<<<<<< HEAD
-=======
-    // Enter first name
->>>>>>> cfd5a9fdc46c4a61dff389a301ba38367004cf72
     public void enterFirstName(String firstName) {
 
         WebElement field = waitForElementToBeVisible(firstNameField);
@@ -36,10 +28,6 @@ public class CheckoutInformationPage extends WaitUtils {
         field.sendKeys(firstName);
     }
 
-<<<<<<< HEAD
-=======
-    // Enter last name
->>>>>>> cfd5a9fdc46c4a61dff389a301ba38367004cf72
     public void enterLastName(String lastName) {
 
         WebElement field = waitForElementToBeVisible(lastNameField);
@@ -49,10 +37,6 @@ public class CheckoutInformationPage extends WaitUtils {
         field.sendKeys(lastName);
     }
 
-<<<<<<< HEAD
-=======
-    // Enter postal code
->>>>>>> cfd5a9fdc46c4a61dff389a301ba38367004cf72
     public void enterPostalCode(String postalCode) {
 
         WebElement field = waitForElementToBeVisible(postalCodeField);
@@ -62,34 +46,14 @@ public class CheckoutInformationPage extends WaitUtils {
         field.sendKeys(postalCode);
     }
 
-<<<<<<< HEAD
-=======
-    // Click Continue button
->>>>>>> cfd5a9fdc46c4a61dff389a301ba38367004cf72
     public void clickContinue() {
         waitForElementToBeClickable(continueButton).click();
     }
 
-<<<<<<< HEAD
-=======
-    // Click Cancel button
->>>>>>> cfd5a9fdc46c4a61dff389a301ba38367004cf72
     public void clickCancel() {
         waitForElementToBeClickable(cancelButton).click();
     }
 
-<<<<<<< HEAD
-    public void clickErrorDismissButton() {
-        waitForElementToBeClickable(errorDismissButton).click();
-    }
-
-    public boolean isErrorMessageDisplayed() {
-        return driver.findElements(errorMessage).size() > 0 && driver.findElement(errorMessage).isDisplayed();
-    }
-
-=======
-    // Get page title
->>>>>>> cfd5a9fdc46c4a61dff389a301ba38367004cf72
     public String getPageTitle() {
         return waitForElementToBeVisible(pageTitle).getText();
     }
@@ -114,10 +78,6 @@ public class CheckoutInformationPage extends WaitUtils {
         return waitForElementToBeVisible(cancelButton).isDisplayed();
     }
 
-<<<<<<< HEAD
-=======
-    // Get error message
->>>>>>> cfd5a9fdc46c4a61dff389a301ba38367004cf72
     public String getErrorMessage() {
         return waitForElementToBeVisible(errorMessage).getText();
     }
