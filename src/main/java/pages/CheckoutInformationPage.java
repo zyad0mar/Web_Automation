@@ -13,6 +13,7 @@ public class CheckoutInformationPage extends WaitUtils {
 
     private final By continueButton = By.id("continue");
     private final By cancelButton = By.id("cancel");
+    private final By errorDismissButton = By.cssSelector(".error-button svg.fa-xmark");
 
     private final By pageTitle = By.className("title");
     private final By errorMessage = By.cssSelector("[data-test='error']");
@@ -82,6 +83,20 @@ public class CheckoutInformationPage extends WaitUtils {
         return waitForElementToBeVisible(errorMessage).getText();
     }
 
+    public boolean isErrorMessageDisplayed() {
+        return !driver.findElements(errorMessage).isEmpty() && driver.findElement(errorMessage).isDisplayed();
+    }
+
+    public void clickErrorDismissButton() {
+        waitForElementToBeClickable(errorDismissButton).click();
+    }
+
+    public void completeCheckoutInformation(String firstName, String lastName, String postalCode) {
+        enterFirstName(firstName);
+        enterLastName(lastName);
+        enterPostalCode(postalCode);
+        clickContinue();
+    }
     public CheckoutInformationPage(WebDriver driver) {
         super(driver);
     }

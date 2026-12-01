@@ -3,15 +3,12 @@ package tests;
 import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import pages.CartPage;
-import pages.CheckoutInformationPage;
-import pages.InventoryPage;
-import pages.LoginPage;
+import pages.*;
 
 
 public class CheckoutTests extends BaseTest {
 
-    // ==================== Checkout Information ====================
+    //Checkout Information
     @Test
     public void verifyCheckoutInformationPage() {
 
@@ -20,22 +17,11 @@ public class CheckoutTests extends BaseTest {
         CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
 
         Assert.assertEquals(checkoutInformationPage.getPageTitle(), "Checkout: Your Information");
-        System.out.println("Page Title: Passed");
-
         Assert.assertTrue(checkoutInformationPage.isFirstNameDisplayed());
-        System.out.println("First Name Field: Passed");
-
         Assert.assertTrue(checkoutInformationPage.isLastNameDisplayed());
-        System.out.println("Last Name Field: Passed");
-
         Assert.assertTrue(checkoutInformationPage.isPostalCodeDisplayed());
-        System.out.println("Postal Code Field: Passed");
-
         Assert.assertTrue(checkoutInformationPage.isContinueButtonDisplayed());
-        System.out.println("Continue Button: Passed");
-
         Assert.assertTrue(checkoutInformationPage.isCancelButtonDisplayed());
-        System.out.println("Cancel Button: Passed");
     }
 
     @Test
@@ -50,7 +36,6 @@ public class CheckoutTests extends BaseTest {
         checkoutInformationPage.clickContinue();
 
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/checkout-step-two.html");
-        System.out.println("Checkout Overview Navigation: Passed");
     }
 
     @Test
@@ -68,7 +53,6 @@ public class CheckoutTests extends BaseTest {
                 checkoutInformationPage.getErrorMessage(),
                 "Error: First Name is required"
         );
-        System.out.println("First Name Required Validation: Passed");
     }
 
     @Test
@@ -86,7 +70,6 @@ public class CheckoutTests extends BaseTest {
                 "Error: Last Name is required"
         );
 
-        System.out.println("Last Name Required Validation: Passed");
     }
 
     @Test
@@ -99,12 +82,7 @@ public class CheckoutTests extends BaseTest {
         checkoutInformationPage.enterFirstName("Alex");
         checkoutInformationPage.enterLastName("Mercer");
         checkoutInformationPage.clickContinue();
-        Assert.assertEquals(
-                checkoutInformationPage.getErrorMessage(),
-                "Error: Postal Code is required"
-        );
-
-        System.out.println("Postal Code Required Validation: Passed");
+        Assert.assertEquals(checkoutInformationPage.getErrorMessage(), "Error: Postal Code is required");
     }
 
     @Test
@@ -119,8 +97,60 @@ public class CheckoutTests extends BaseTest {
                 checkoutInformationPage.getErrorMessage(),
                 "Error: First Name is required"
         );
-        System.out.println("All Fields Required Validation: Passed");
+    }
 
+    @Test
+    public void verifyErrorMessageDismissal() {
+
+        navigateToCheckoutInformation();
+
+        CheckoutInformationPage checkoutInformationPage =
+                new CheckoutInformationPage(driver);
+
+        checkoutInformationPage.clickContinue();
+
+        Assert.assertTrue(checkoutInformationPage.getErrorMessage().contains("First Name is required"));
+        checkoutInformationPage.clickErrorDismissButton();
+
+        Assert.assertFalse(checkoutInformationPage.isErrorMessageDisplayed());
+    }
+
+    @Test
+    public void verifyCancelCheckout() {
+        navigateToCheckoutInformation();
+        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
+        checkoutInformationPage.clickCancel();
+        Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/cart.html");
+    }
+
+    //Checkout Overview
+    @Test
+    public void verifyCheckoutOverviewPage() {
+
+        navigateToCheckoutOverview();
+
+        CheckoutOverviewPage checkoutOverviewPage = new CheckoutOverviewPage(driver);
+
+        Assert.assertEquals(checkoutOverviewPage.getPageTitle(), "Checkout: Overview");
+        Assert.assertEquals(checkoutOverviewPage.getProductName(), "Sauce Labs Backpack");
+        Assert.assertTrue(checkoutOverviewPage.getProductDescription().contains("carry.allTheThings"));
+        Assert.assertEquals(checkoutOverviewPage.getProductPrice(), "$29.99");
+        Assert.assertEquals(checkoutOverviewPage.getPaymentInfo(), "SauceCard #31337");
+        Assert.assertEquals(checkoutOverviewPage.getShippingInfo(), "Free Pony Express Delivery!");
+        Assert.assertEquals(checkoutOverviewPage.getItemTotal(), "Item total: $29.99");
+        Assert.assertEquals(checkoutOverviewPage.getTax(), "Tax: $2.40");
+        Assert.assertEquals(checkoutOverviewPage.getTotal(), "Total: $32.39");
+    }
+    @Test
+    public void verifyFinishButton() {
+
+        navigateToCheckoutOverview();
+
+        CheckoutOverviewPage checkoutOverviewPage = new CheckoutOverviewPage(driver);
+        checkoutOverviewPage.clickFinish();
+        CheckoutCompletePage checkoutCompletePage = new CheckoutCompletePage(driver);
+        Assert.assertEquals(checkoutCompletePage.getPageTitle(), "Checkout: Complete!");
+        Assert.assertEquals(checkoutCompletePage.getCompleteHeader(), "Thank you for your order!");
     }
 
     private void navigateToCheckoutInformation() {
@@ -137,4 +167,18 @@ public class CheckoutTests extends BaseTest {
         cartPage.clickCartIcon();
         cartPage.clickCheckout();
     }
+
+    private void navigateToCheckoutOverview() {
+
+        navigateToCheckoutInformation();
+
+        CheckoutInformationPage checkoutInformationPage =
+                new CheckoutInformationPage(driver);
+
+        checkoutInformationPage.enterFirstName("Alex");
+        checkoutInformationPage.enterLastName("Mercer");
+        checkoutInformationPage.enterPostalCode("94105");
+        checkoutInformationPage.clickContinue();
+    }
+
 }

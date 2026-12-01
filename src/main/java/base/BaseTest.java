@@ -15,19 +15,7 @@ public class BaseTest {
 
     @BeforeMethod
     public void openBrowser() {
-
-        ChromeOptions options = new ChromeOptions();
-
-        Map<String, Object> prefs = new HashMap<>();
-
-        prefs.put("credentials_enable_service", false);
-        prefs.put("profile.password_manager_enabled", false);
-        prefs.put("profile.password_manager_leak_detection", false);
-        prefs.put("autofill.password_enabled", false);
-
-        options.setExperimentalOption("prefs", prefs);
-
-        driver = new ChromeDriver(options);
+        driver = new ChromeDriver();
         driver.get("https://www.saucedemo.com/");
         driver.manage().window().maximize();
     }
