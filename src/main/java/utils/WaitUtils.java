@@ -1,3 +1,4 @@
+
 package utils;
 
 import org.openqa.selenium.By;
@@ -14,7 +15,7 @@ public class WaitUtils {
 
     public WaitUtils(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigReader.timeout));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
     public WebElement waitForElementToBeVisible(By locator) {
@@ -28,5 +29,4 @@ public class WaitUtils {
                 ExpectedConditions.elementToBeClickable(locator)
         );
     }
-
 }

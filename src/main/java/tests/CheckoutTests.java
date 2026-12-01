@@ -8,8 +8,9 @@ import pages.CheckoutInformationPage;
 import pages.InventoryPage;
 import pages.LoginPage;
 
-public class CheckoutInformationTests extends BaseTest {
+public class CheckoutTests extends BaseTest {
 
+    // ==================== Checkout Information ====================
     // Verify Checkout Information Page Elements
     @Test
     public void verifyCheckoutInformationPage() {
@@ -58,6 +59,30 @@ public class CheckoutInformationTests extends BaseTest {
 
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/checkout-step-two.html");
         System.out.println("Checkout Overview Navigation: Passed");
+    }
+
+    // Verify First Name Required Validation
+    @Test
+    public void verifyFirstNameRequired() {
+
+        // Navigate to Checkout Information Page
+        navigateToCheckoutInformation();
+
+        // Enter Last Name and Postal Code
+        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
+
+        checkoutInformationPage.enterLastName("Mercer");
+        checkoutInformationPage.enterPostalCode("94105");
+
+        // Continue to Checkout Overview
+        checkoutInformationPage.clickContinue();
+
+        // Verify Error Message
+        Assert.assertEquals(
+                checkoutInformationPage.getErrorMessage(),
+                "Error: First Name is required"
+        );
+        System.out.println("First Name Required Validation: Passed");
     }
 
     // Navigate to Checkout Information Page
