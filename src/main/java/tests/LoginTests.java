@@ -266,4 +266,8 @@ public class LoginTests {
 
         driver.quit();
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> cfd5a9fdc46c4a61dff389a301ba38367004cf72
