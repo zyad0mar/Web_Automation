@@ -152,6 +152,13 @@ public class CheckoutTests extends BaseTest {
         Assert.assertEquals(checkoutCompletePage.getPageTitle(), "Checkout: Complete!");
         Assert.assertEquals(checkoutCompletePage.getCompleteHeader(), "Thank you for your order!");
     }
+    @Test
+    public void verifyCancelFromCheckoutOverview() {
+        navigateToCheckoutOverview();
+        CheckoutOverviewPage checkoutOverviewPage = new CheckoutOverviewPage(driver);
+        checkoutOverviewPage.clickCancel();
+        Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
+    }
 
     private void navigateToCheckoutInformation() {
 
