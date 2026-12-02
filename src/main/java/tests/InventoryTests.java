@@ -21,7 +21,6 @@ public class InventoryTests extends BaseTest {
         // Add product to cart
         InventoryPage inventoryPage = new InventoryPage(driver);
         inventoryPage.addBackpackToCart();
-
         Assert.assertTrue(
                 inventoryPage.isBackpackAdded(),
                 "Backpack was not added to cart"

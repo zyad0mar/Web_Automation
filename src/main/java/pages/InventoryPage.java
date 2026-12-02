@@ -10,6 +10,8 @@ public class InventoryPage extends WaitUtils {
     private final By removeBackpack= By.id("remove-sauce-labs-backpack");
     private final By backpackPrice = By.cssSelector("[data-test='inventory-item-price']");
     private final By bikeLightItem = By.id("add-to-cart-sauce-labs-bike-light");
+    private final By menuButton = By.id("react-burger-menu-btn");
+    private final By logout = By.id("logout_sidebar_link");
 
     // Inventory page methods
     public void addBackpackToCart() {
@@ -18,6 +20,13 @@ public class InventoryPage extends WaitUtils {
     public void addBikeLightToCart(){
         waitForElementToBeClickable(bikeLightItem).click();
     }
+    public void clickMenuButton(){
+        waitForElementToBeClickable(menuButton).click();
+    }
+    public void clickLogout(){
+        waitForElementToBeClickable(logout).click();
+    }
+
     public boolean isBackpackAdded() {
         return waitForElementToBeVisible(removeBackpack).isDisplayed();
     }

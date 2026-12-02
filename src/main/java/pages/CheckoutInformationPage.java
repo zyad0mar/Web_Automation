@@ -91,12 +91,7 @@ public class CheckoutInformationPage extends WaitUtils {
         waitForElementToBeClickable(errorDismissButton).click();
     }
 
-    public void completeCheckoutInformation(String firstName, String lastName, String postalCode) {
-        enterFirstName(firstName);
-        enterLastName(lastName);
-        enterPostalCode(postalCode);
-        clickContinue();
-    }
+
     public CheckoutInformationPage(WebDriver driver) {
         super(driver);
     }
