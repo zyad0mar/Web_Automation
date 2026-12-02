@@ -15,6 +15,7 @@ public class BaseTest {
 
     @BeforeMethod
     public void openBrowser() {
+
         driver = new ChromeDriver();
         driver.get("https://www.saucedemo.com/");
         driver.manage().window().maximize();

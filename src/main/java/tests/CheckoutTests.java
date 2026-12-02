@@ -159,6 +159,17 @@ public class CheckoutTests extends BaseTest {
         checkoutOverviewPage.clickCancel();
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
     }
+    @Test
+    public void verifyBackHomeAfterOrder() {
+        navigateToCheckoutOverview();
+        CheckoutOverviewPage checkoutOverviewPage = new CheckoutOverviewPage(driver);
+        checkoutOverviewPage.clickFinish();
+        CheckoutCompletePage checkoutCompletePage = new CheckoutCompletePage(driver);
+        checkoutCompletePage.clickBackHome();
+        Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
+    }
+
+
 
     private void navigateToCheckoutInformation() {
 
