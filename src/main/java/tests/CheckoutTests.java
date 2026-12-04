@@ -1,3 +1,4 @@
+
 package tests;
 
 import base.BaseTest;
@@ -14,14 +15,14 @@ public class CheckoutTests extends BaseTest {
 
         navigateToCheckoutInformation();
 
-        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
 
-        Assert.assertEquals(checkoutInformationPage.getPageTitle(), "Checkout: Your Information");
-        Assert.assertTrue(checkoutInformationPage.isFirstNameDisplayed());
-        Assert.assertTrue(checkoutInformationPage.isLastNameDisplayed());
-        Assert.assertTrue(checkoutInformationPage.isPostalCodeDisplayed());
-        Assert.assertTrue(checkoutInformationPage.isContinueButtonDisplayed());
-        Assert.assertTrue(checkoutInformationPage.isCancelButtonDisplayed());
+        Assert.assertEquals(checkoutPage.getInformationPageTitle(), "Checkout: Your Information");
+        Assert.assertTrue(checkoutPage.isFirstNameDisplayed());
+        Assert.assertTrue(checkoutPage.isLastNameDisplayed());
+        Assert.assertTrue(checkoutPage.isPostalCodeDisplayed());
+        Assert.assertTrue(checkoutPage.isContinueButtonDisplayed());
+        Assert.assertTrue(checkoutPage.isCancelButtonDisplayed());
     }
 
     @Test
@@ -29,11 +30,11 @@ public class CheckoutTests extends BaseTest {
 
         navigateToCheckoutInformation();
 
-        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
-        checkoutInformationPage.enterFirstName("Alex");
-        checkoutInformationPage.enterLastName("Mercer");
-        checkoutInformationPage.enterPostalCode("94105");
-        checkoutInformationPage.clickContinue();
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        checkoutPage.enterFirstName("Alex");
+        checkoutPage.enterLastName("Mercer");
+        checkoutPage.enterPostalCode("94105");
+        checkoutPage.clickContinue();
 
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/checkout-step-two.html");
     }
@@ -43,14 +44,14 @@ public class CheckoutTests extends BaseTest {
 
         navigateToCheckoutInformation();
 
-        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
 
-        checkoutInformationPage.enterLastName("Mercer");
-        checkoutInformationPage.enterPostalCode("94105");
-        checkoutInformationPage.clickContinue();
+        checkoutPage.enterLastName("Mercer");
+        checkoutPage.enterPostalCode("94105");
+        checkoutPage.clickContinue();
 
         Assert.assertEquals(
-                checkoutInformationPage.getErrorMessage(),
+                checkoutPage.getErrorMessage(),
                 "Error: First Name is required"
         );
     }
@@ -59,14 +60,14 @@ public class CheckoutTests extends BaseTest {
     public void verifyLastNameRequired() {
 
         navigateToCheckoutInformation();
-        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
 
-        checkoutInformationPage.enterFirstName("Alex");
-        checkoutInformationPage.enterPostalCode("94105");
+        checkoutPage.enterFirstName("Alex");
+        checkoutPage.enterPostalCode("94105");
 
-        checkoutInformationPage.clickContinue();
+        checkoutPage.clickContinue();
         Assert.assertEquals(
-                checkoutInformationPage.getErrorMessage(),
+                checkoutPage.getErrorMessage(),
                 "Error: Last Name is required"
         );
 
@@ -77,12 +78,12 @@ public class CheckoutTests extends BaseTest {
 
         navigateToCheckoutInformation();
 
-        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
 
-        checkoutInformationPage.enterFirstName("Alex");
-        checkoutInformationPage.enterLastName("Mercer");
-        checkoutInformationPage.clickContinue();
-        Assert.assertEquals(checkoutInformationPage.getErrorMessage(), "Error: Postal Code is required");
+        checkoutPage.enterFirstName("Alex");
+        checkoutPage.enterLastName("Mercer");
+        checkoutPage.clickContinue();
+        Assert.assertEquals(checkoutPage.getErrorMessage(), "Error: Postal Code is required");
     }
 
     @Test
@@ -90,11 +91,11 @@ public class CheckoutTests extends BaseTest {
 
         navigateToCheckoutInformation();
 
-        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
-        checkoutInformationPage.clickContinue();
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        checkoutPage.clickContinue();
 
         Assert.assertEquals(
-                checkoutInformationPage.getErrorMessage(),
+                checkoutPage.getErrorMessage(),
                 "Error: First Name is required"
         );
     }
@@ -104,22 +105,22 @@ public class CheckoutTests extends BaseTest {
 
         navigateToCheckoutInformation();
 
-        CheckoutInformationPage checkoutInformationPage =
-                new CheckoutInformationPage(driver);
+        CheckoutPage checkoutPage =
+                new CheckoutPage(driver);
 
-        checkoutInformationPage.clickContinue();
+        checkoutPage.clickContinue();
 
-        Assert.assertTrue(checkoutInformationPage.getErrorMessage().contains("First Name is required"));
-        checkoutInformationPage.clickErrorDismissButton();
+        Assert.assertTrue(checkoutPage.getErrorMessage().contains("First Name is required"));
+        checkoutPage.clickErrorDismissButton();
 
-        Assert.assertFalse(checkoutInformationPage.isErrorMessageDisplayed());
+        Assert.assertFalse(checkoutPage.isErrorMessageDisplayed());
     }
 
     @Test
     public void verifyCancelCheckout() {
         navigateToCheckoutInformation();
-        CheckoutInformationPage checkoutInformationPage = new CheckoutInformationPage(driver);
-        checkoutInformationPage.clickCancel();
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        checkoutPage.clickCancelInformation();
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/cart.html");
     }
 
@@ -129,47 +130,46 @@ public class CheckoutTests extends BaseTest {
 
         navigateToCheckoutOverview();
 
-        CheckoutOverviewPage checkoutOverviewPage = new CheckoutOverviewPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
 
-        Assert.assertEquals(checkoutOverviewPage.getPageTitle(), "Checkout: Overview");
-        Assert.assertEquals(checkoutOverviewPage.getProductName(), "Sauce Labs Backpack");
-        Assert.assertTrue(checkoutOverviewPage.getProductDescription().contains("carry.allTheThings"));
-        Assert.assertEquals(checkoutOverviewPage.getProductPrice(), "$29.99");
-        Assert.assertEquals(checkoutOverviewPage.getPaymentInfo(), "SauceCard #31337");
-        Assert.assertEquals(checkoutOverviewPage.getShippingInfo(), "Free Pony Express Delivery!");
-        Assert.assertEquals(checkoutOverviewPage.getItemTotal(), "Item total: $29.99");
-        Assert.assertEquals(checkoutOverviewPage.getTax(), "Tax: $2.40");
-        Assert.assertEquals(checkoutOverviewPage.getTotal(), "Total: $32.39");
+        Assert.assertEquals(checkoutPage.getOverviewPageTitle(), "Checkout: Overview");
+        Assert.assertEquals(checkoutPage.getProductName(), "Sauce Labs Backpack");
+        Assert.assertTrue(checkoutPage.getProductDescription().contains("carry.allTheThings"));
+        Assert.assertEquals(checkoutPage.getProductPrice(), "$29.99");
+        Assert.assertEquals(checkoutPage.getPaymentInfo(), "SauceCard #31337");
+        Assert.assertEquals(checkoutPage.getShippingInfo(), "Free Pony Express Delivery!");
+        Assert.assertEquals(checkoutPage.getItemTotal(), "Item total: $29.99");
+        Assert.assertEquals(checkoutPage.getTax(), "Tax: $2.40");
+        Assert.assertEquals(checkoutPage.getTotal(), "Total: $32.39");
     }
+
     @Test
     public void verifyFinishButton() {
 
         navigateToCheckoutOverview();
 
-        CheckoutOverviewPage checkoutOverviewPage = new CheckoutOverviewPage(driver);
-        checkoutOverviewPage.clickFinish();
-        CheckoutCompletePage checkoutCompletePage = new CheckoutCompletePage(driver);
-        Assert.assertEquals(checkoutCompletePage.getPageTitle(), "Checkout: Complete!");
-        Assert.assertEquals(checkoutCompletePage.getCompleteHeader(), "Thank you for your order!");
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        checkoutPage.clickFinish();
+        Assert.assertEquals(checkoutPage.getCompletePageTitle(), "Checkout: Complete!");
+        Assert.assertEquals(checkoutPage.getCompleteHeader(), "Thank you for your order!");
     }
+
     @Test
     public void verifyCancelFromCheckoutOverview() {
         navigateToCheckoutOverview();
-        CheckoutOverviewPage checkoutOverviewPage = new CheckoutOverviewPage(driver);
-        checkoutOverviewPage.clickCancel();
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        checkoutPage.clickCancelOverview();
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
     }
+
     @Test
     public void verifyBackHomeAfterOrder() {
         navigateToCheckoutOverview();
-        CheckoutOverviewPage checkoutOverviewPage = new CheckoutOverviewPage(driver);
-        checkoutOverviewPage.clickFinish();
-        CheckoutCompletePage checkoutCompletePage = new CheckoutCompletePage(driver);
-        checkoutCompletePage.clickBackHome();
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        checkoutPage.clickFinish();
+        checkoutPage.clickBackHome();
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
     }
-
-
 
     private void navigateToCheckoutInformation() {
 
@@ -190,13 +190,13 @@ public class CheckoutTests extends BaseTest {
 
         navigateToCheckoutInformation();
 
-        CheckoutInformationPage checkoutInformationPage =
-                new CheckoutInformationPage(driver);
+        CheckoutPage checkoutPage =
+                new CheckoutPage(driver);
 
-        checkoutInformationPage.enterFirstName("Alex");
-        checkoutInformationPage.enterLastName("Mercer");
-        checkoutInformationPage.enterPostalCode("94105");
-        checkoutInformationPage.clickContinue();
+        checkoutPage.enterFirstName("Alex");
+        checkoutPage.enterLastName("Mercer");
+        checkoutPage.enterPostalCode("94105");
+        checkoutPage.clickContinue();
     }
 
 }
