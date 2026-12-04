@@ -19,8 +19,7 @@ public class WaitUtils {
     }
 
     public WebElement waitForElementToBeVisible(By locator) {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(locator)
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)
         );
     }
 
