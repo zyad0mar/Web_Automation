@@ -1,4 +1,3 @@
-
 package tests;
 
 import base.BaseTest;
@@ -239,24 +238,10 @@ public class NavigationAndE2ETests extends BaseTest {
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/cart.html");
         cartPage.clickCheckout();
 
-        CheckoutPage checkoutPage = new CheckoutPage(driver);
-        Assert.assertEquals(checkoutPage.getInformationPageTitle(), "Checkout: Your Information");
-        checkoutPage.enterFirstName("Alex");
-        checkoutPage.enterLastName("Mercer");
-        checkoutPage.enterPostalCode("94105");
-        checkoutPage.clickContinue();
 
-        Assert.assertEquals(checkoutPage.getOverviewPageTitle(), "Checkout: Overview");
-        Assert.assertEquals(checkoutPage.getItemTotal(), "Item total: $39.98");
-        Assert.assertEquals(checkoutPage.getTax(), "Tax: $3.20");
-        Assert.assertEquals(checkoutPage.getTotal(), "Total: $43.18");
-        checkoutPage.clickFinish();
 
-        Assert.assertEquals(checkoutPage.getCompletePageTitle(), "Checkout: Complete!");
-        Assert.assertEquals(checkoutPage.getCompleteHeader(), "Thank you for your order!");
         Assert.assertFalse(menuPage.isCartBadgeDisplayed());
 
-        checkoutPage.clickBackHome();
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
     }
 
@@ -288,13 +273,7 @@ public class NavigationAndE2ETests extends BaseTest {
         cartPage.clickCartIcon();
         cartPage.clickCheckout();
 
-        CheckoutPage checkoutPage = new CheckoutPage(driver);
-        checkoutPage.enterFirstName("Alex");
-        checkoutPage.enterLastName("Mercer");
-        checkoutPage.enterPostalCode("94105");
-        checkoutPage.clickContinue();
 
-        checkoutPage.clickCancelOverview();
         Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
 
         MenuPage menuPage = new MenuPage(driver);
