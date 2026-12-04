@@ -1,4 +1,3 @@
-
 package tests;
 
 import base.BaseTest;
@@ -7,7 +6,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.*;
 
-public class NavigationAndE2ETests extends BaseTest {
+public class MenuTests extends BaseTest {
 
     // Menu Navigation
     @Test
