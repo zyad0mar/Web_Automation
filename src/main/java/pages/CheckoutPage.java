@@ -1,9 +1,7 @@
-
 package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import utils.WaitUtils;
 
 public class CheckoutPage extends WaitUtils {
@@ -25,7 +23,7 @@ public class CheckoutPage extends WaitUtils {
     private final By completeHeader = By.className("complete-header");
     private final By backHomeButton = By.cssSelector(".btn.btn_primary.btn_small");
 
-    // Checkout OverView locators
+    // Checkout Overview locators
     private final By overviewPageTitle = By.className("title");
     private final By productName = By.className("inventory_item_name");
     private final By productDescription = By.className("inventory_item_desc");
@@ -37,143 +35,126 @@ public class CheckoutPage extends WaitUtils {
     private final By total = By.cssSelector("[data-test='total-label']");
     private final By finishButton = By.id("finish");
 
+    public CheckoutPage(WebDriver driver) {
+        super(driver);
+    }
+
     // Checkout information methods
-
     public void enterFirstName(String firstName) {
-
-        WebElement field = waitForElementToBeVisible(firstNameField);
-        if (!field.getAttribute("value").isEmpty()) {
-            field.clear();
-        }
-        field.sendKeys(firstName);
+        type(firstNameField, firstName);
     }
 
     public void enterLastName(String lastName) {
-
-        WebElement field = waitForElementToBeVisible(lastNameField);
-        if (!field.getAttribute("value").isEmpty()) {
-            field.clear();
-        }
-        field.sendKeys(lastName);
+        type(lastNameField, lastName);
     }
 
     public void enterPostalCode(String postalCode) {
-
-        WebElement field = waitForElementToBeVisible(postalCodeField);
-        if (!field.getAttribute("value").isEmpty()) {
-            field.clear();
-        }
-        field.sendKeys(postalCode);
+        type(postalCodeField, postalCode);
     }
 
     public void clickContinue() {
-        waitForElementToBeClickable(continueButton).click();
+        click(continueButton);
     }
 
     public void clickCancelInformation() {
-        waitForElementToBeClickable(cancelButton).click();
+        click(cancelButton);
     }
 
     public String getInformationPageTitle() {
-        return waitForElementToBeVisible(informationPageTitle).getText();
+        return getText(informationPageTitle);
     }
 
     public boolean isFirstNameDisplayed() {
-        return waitForElementToBeVisible(firstNameField).isDisplayed();
+        return isDisplayed(firstNameField);
     }
 
     public boolean isLastNameDisplayed() {
-        return waitForElementToBeVisible(lastNameField).isDisplayed();
+        return isDisplayed(lastNameField);
     }
 
     public boolean isPostalCodeDisplayed() {
-        return waitForElementToBeVisible(postalCodeField).isDisplayed();
+        return isDisplayed(postalCodeField);
     }
 
     public boolean isContinueButtonDisplayed() {
-        return waitForElementToBeVisible(continueButton).isDisplayed();
+        return isDisplayed(continueButton);
     }
 
     public boolean isCancelButtonDisplayed() {
-        return waitForElementToBeVisible(cancelButton).isDisplayed();
+        return isDisplayed(cancelButton);
     }
 
     public String getErrorMessage() {
-        return waitForElementToBeVisible(errorMessage).getText();
+        return getText(errorMessage);
     }
 
     public boolean isErrorMessageDisplayed() {
-        return !driver.findElements(errorMessage).isEmpty() && driver.findElement(errorMessage).isDisplayed();
+        return isElementPresentAndDisplayed(errorMessage);
     }
 
     public void clickErrorDismissButton() {
-        waitForElementToBeClickable(errorDismissButton).click();
+        click(errorDismissButton);
     }
 
     // Checkout Overview Methods
     public String getOverviewPageTitle() {
-        return waitForElementToBeVisible(overviewPageTitle).getText();
+        return getText(overviewPageTitle);
     }
 
     public String getProductName() {
-        return waitForElementToBeVisible(productName).getText();
+        return getText(productName);
     }
 
     public String getProductDescription() {
-        return waitForElementToBeVisible(productDescription).getText();
+        return getText(productDescription);
     }
 
     public String getProductPrice() {
-        return waitForElementToBeVisible(productPrice).getText();
+        return getText(productPrice);
     }
 
     public String getPaymentInfo() {
-        return waitForElementToBeVisible(paymentInfo).getText();
+        return getText(paymentInfo);
     }
 
     public String getShippingInfo() {
-        return waitForElementToBeVisible(shippingInfo).getText();
+        return getText(shippingInfo);
     }
 
     public String getItemTotal() {
-        return waitForElementToBeVisible(itemTotal).getText();
+        return getText(itemTotal);
     }
 
     public String getTax() {
-        return waitForElementToBeVisible(tax).getText();
+        return getText(tax);
     }
 
     public String getTotal() {
-        return waitForElementToBeVisible(total).getText();
+        return getText(total);
     }
 
     public void clickFinish() {
-        waitForElementToBeClickable(finishButton).click();
+        click(finishButton);
     }
 
     public void clickCancelOverview() {
-        waitForElementToBeClickable(cancelButton).click();
+        click(cancelButton);
     }
 
     public String getLastNameValue() {
-        return waitForElementToBeVisible(lastNameField).getAttribute("value");
+        return getAttribute(lastNameField, "value");
     }
 
     // Checkout Complete Methods
     public String getCompletePageTitle() {
-        return waitForElementToBeVisible(completePageTitle).getText();
+        return getText(completePageTitle);
     }
 
     public String getCompleteHeader() {
-        return waitForElementToBeVisible(completeHeader).getText();
+        return getText(completeHeader);
     }
 
     public void clickBackHome() {
-        waitForElementToBeClickable(backHomeButton).click();
-    }
-
-
-    public CheckoutPage(WebDriver driver) {
-        super(driver);
+        click(backHomeButton);
     }
 }

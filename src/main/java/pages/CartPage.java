@@ -24,13 +24,17 @@ public class CartPage extends WaitUtils {
     private final By continueShoppingButton = By.id("continue-shopping");
     private final By checkoutButton = By.id("checkout");
 
+    public CartPage(WebDriver driver) {
+        super(driver);
+    }
+
     // Cart page methods
     public void clickCartIcon() {
-        waitForElementToBeClickable(cartIcon).click();
+        click(cartIcon);
     }
 
     public String getPageTitle() {
-        return waitForElementToBeVisible(pageTitle).getText();
+        return getText(pageTitle);
     }
 
     public int getCartItemsCount() {
@@ -38,11 +42,11 @@ public class CartPage extends WaitUtils {
     }
 
     public boolean isCartBadgeDisplayed() {
-        return !driver.findElements(cartBadge).isEmpty() && driver.findElement(cartBadge).isDisplayed();
+        return isElementPresentAndDisplayed(cartBadge);
     }
 
     public String getCartBadgeCount() {
-        return waitForElementToBeVisible(cartBadge).getText();
+        return getText(cartBadge);
     }
 
     public List<String> getCartItemNames() {
@@ -64,46 +68,40 @@ public class CartPage extends WaitUtils {
     }
 
     public String getFirstItemQuantity() {
-        return waitForElementToBeVisible(cartItemQuantities).getText();
+        return getText(cartItemQuantities);
     }
 
     public void removeBackpack() {
-        waitForElementToBeClickable(removeBackpackButton).click();
+        click(removeBackpackButton);
     }
 
     public void removeBikeLight() {
-        waitForElementToBeClickable(removeBikeLightButton).click();
+        click(removeBikeLightButton);
     }
 
     public void removeAllItems() {
-        List<WebElement> buttons = driver.findElements(removeButtons);
-        while (!buttons.isEmpty()) {
-            buttons.get(0).click();
-            buttons = driver.findElements(removeButtons);
+        while (!driver.findElements(removeButtons).isEmpty()) {
+            click(removeButtons);
         }
     }
 
     public void clickContinueShopping() {
-        waitForElementToBeClickable(continueShoppingButton).click();
+        click(continueShoppingButton);
     }
 
     public void clickCheckout() {
-        waitForElementToBeClickable(checkoutButton).click();
+        click(checkoutButton);
     }
 
     public boolean isContinueShoppingDisplayed() {
-        return waitForElementToBeVisible(continueShoppingButton).isDisplayed();
+        return isDisplayed(continueShoppingButton);
     }
 
     public boolean isCheckoutButtonDisplayed() {
-        return waitForElementToBeVisible(checkoutButton).isDisplayed();
+        return isDisplayed(checkoutButton);
     }
 
     public void clickItemTitleByName(String productName) {
-        waitForElementToBeClickable(By.linkText(productName)).click();
-    }
-
-    public CartPage(WebDriver driver) {
-        super(driver);
+        click(By.linkText(productName));
     }
 }

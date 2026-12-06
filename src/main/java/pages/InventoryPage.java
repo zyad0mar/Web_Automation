@@ -1,9 +1,9 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.Select;
 import utils.WaitUtils;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,11 +25,9 @@ public class InventoryPage extends WaitUtils {
     private final By backpackPrice = By.cssSelector("[data-test='inventory-item-price']");
     private final By backpackTitleLink = By.id("item_4_title_link");
     private final By backpackImageLink = By.id("item_4_img_link");
-    private final By boltTShirtItem =
-            By.id("add-to-cart-sauce-labs-bolt-t-shirt");
+    private final By boltTShirtItem = By.id("add-to-cart-sauce-labs-bolt-t-shirt");
 
-    private final By cartBadge =
-            By.className("shopping_cart_badge");
+    private final By cartBadge = By.className("shopping_cart_badge");
 
     private final By bikeLightItem = By.id("add-to-cart-sauce-labs-bike-light");
     private final By bikeLightTitleLink = By.id("item_0_title_link");
@@ -46,17 +44,21 @@ public class InventoryPage extends WaitUtils {
     private final By detailsRemove = By.id("remove");
     private final By backToProductsButton = By.id("back-to-products");
 
+    public InventoryPage(WebDriver driver) {
+        super(driver);
+    }
+
     // Inventory page methods
     public String getPageTitle() {
-        return waitForElementToBeVisible(pageTitle).getText();
+        return getText(pageTitle);
     }
 
     public boolean isAppLogoDisplayed() {
-        return waitForElementToBeVisible(appLogo).isDisplayed();
+        return isDisplayed(appLogo);
     }
 
     public boolean isSortDropdownDisplayed() {
-        return waitForElementToBeVisible(sortDropdown).isDisplayed();
+        return isDisplayed(sortDropdown);
     }
 
     public int getProductsCount() {
@@ -95,126 +97,114 @@ public class InventoryPage extends WaitUtils {
     }
 
     public void selectSortOption(String visibleText) {
-        WebElement dropdown = waitForElementToBeClickable(sortDropdown);
-        Select select = new Select(dropdown);
-        select.selectByVisibleText(visibleText);
+        selectByVisibleText(sortDropdown, visibleText);
     }
 
     public void addBackpackToCart() {
-        waitForElementToBeClickable(backpackItem).click();
+        click(backpackItem);
     }
 
     public void removeBackpackFromCart() {
-        waitForElementToBeClickable(removeBackpack).click();
+        click(removeBackpack);
     }
 
     public void addBikeLightToCart() {
-        waitForElementToBeClickable(bikeLightItem).click();
+        click(bikeLightItem);
     }
 
     public void clickMenuButton() {
-        waitForElementToBeClickable(menuButton).click();
+        click(menuButton);
     }
 
     public void clickLogout() {
-        waitForElementToBeClickable(logout).click();
+        click(logout);
     }
 
     public boolean isBackpackAdded() {
-        return waitForElementToBeVisible(removeBackpack).isDisplayed();
+        return isDisplayed(removeBackpack);
     }
 
     public boolean isBackpackAddButtonDisplayed() {
-        return waitForElementToBeVisible(backpackItem).isDisplayed();
+        return isDisplayed(backpackItem);
     }
 
     public String getBackpackPrice() {
-        return waitForElementToBeVisible(backpackPrice).getText();
+        return getText(backpackPrice);
     }
 
     public String getBackpackDescription() {
         return getAllProductDescriptions().get(0).getText();
     }
+
     public void addBoltTShirtToCart() {
-        waitForElementToBeClickable(boltTShirtItem).click();
+        click(boltTShirtItem);
     }
 
     public String getCartBadgeCount() {
-        return waitForElementToBeVisible(cartBadge).getText();
+        return getText(cartBadge);
     }
 
     public boolean areAllProductImagesLoaded() {
         List<WebElement> images = getAllProductImages();
-
         if (images.size() != 6) {
             return false;
         }
-
         for (WebElement image : images) {
-            Boolean loaded = (Boolean) ((org.openqa.selenium.JavascriptExecutor) driver)
-                    .executeScript(
-                            "return arguments[0].complete && arguments[0].naturalWidth > 0;",
-                            image
-                    );
-
+            Boolean loaded = (Boolean) ((JavascriptExecutor) driver)
+                    .executeScript("return arguments[0].complete && arguments[0].naturalWidth > 0;", image);
             if (!loaded) {
                 return false;
             }
         }
-
         return true;
     }
 
     // Product details methods
     public void openBackpackDetailsByTitle() {
-        waitForElementToBeClickable(backpackTitleLink).click();
+        click(backpackTitleLink);
     }
 
     public void openBackpackDetailsByImage() {
-        waitForElementToBeClickable(backpackImageLink).click();
+        click(backpackImageLink);
     }
 
     public void openBikeLightDetailsByTitle() {
-        waitForElementToBeClickable(bikeLightTitleLink).click();
+        click(bikeLightTitleLink);
     }
 
     public String getDetailsProductName() {
-        return waitForElementToBeVisible(detailsName).getText();
+        return getText(detailsName);
     }
 
     public String getDetailsProductDescription() {
-        return waitForElementToBeVisible(detailsDescription).getText();
+        return getText(detailsDescription);
     }
 
     public String getDetailsProductPrice() {
-        return waitForElementToBeVisible(detailsPrice).getText();
+        return getText(detailsPrice);
     }
 
     public boolean isDetailsImageDisplayed() {
-        return waitForElementToBeVisible(detailsImage).isDisplayed();
+        return isDisplayed(detailsImage);
     }
 
     public void clickDetailsAddToCart() {
-        waitForElementToBeClickable(detailsAddToCart).click();
+        click(detailsAddToCart);
     }
 
     public void clickDetailsRemove() {
-        waitForElementToBeClickable(detailsRemove).click();
+        click(detailsRemove);
     }
 
     public boolean isDetailsRemoveDisplayed() {
-        return waitForElementToBeVisible(detailsRemove).isDisplayed();
+        return isDisplayed(detailsRemove);
     }
 
     public boolean isDetailsAddToCartDisplayed() {
-        return waitForElementToBeVisible(detailsAddToCart).isDisplayed();
+        return isDisplayed(detailsAddToCart);
     }
 
     public void clickBackToProducts() {
-        waitForElementToBeClickable(backToProductsButton).click();
-    }
-
-    public InventoryPage(WebDriver driver) {
-        super(driver);
+        click(backToProductsButton);
     }
 }

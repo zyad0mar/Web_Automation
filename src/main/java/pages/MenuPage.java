@@ -1,10 +1,8 @@
 package pages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import utils.WaitUtils;
 
 public class MenuPage extends WaitUtils {
@@ -35,20 +33,24 @@ public class MenuPage extends WaitUtils {
     private final By linkedinLink = By.cssSelector("a[href='https://www.linkedin.com/company/sauce-labs/']");
     private final By footerCopyright = By.className("footer_copy");
 
+    public MenuPage(WebDriver driver) {
+        super(driver);
+    }
+
     // Menu methods
     public void openMenu() {
-        waitForElementToBeClickable(menuButton).click();
+        click(menuButton);
         waitForElementToBeVisible(allItemsLink);
     }
 
     public void closeMenu() {
-        waitForElementToBeClickable(closeMenuButton).click();
-        wait.until(ExpectedConditions.attributeToBe(menuWrap, "aria-hidden", "true"));
+        click(closeMenuButton);
+        waitForAttributeToBe(menuWrap, "aria-hidden", "true");
     }
 
     public void closeMenuWithEscape() {
-        driver.switchTo().activeElement().sendKeys(Keys.ESCAPE);
-        wait.until(ExpectedConditions.attributeToBe(menuWrap, "aria-hidden", "true"));
+        sendEscapeToActiveElement();
+        waitForAttributeToBe(menuWrap, "aria-hidden", "true");
     }
 
     public boolean isMenuClosed() {
@@ -56,70 +58,70 @@ public class MenuPage extends WaitUtils {
     }
 
     public boolean areAllMenuItemsDisplayed() {
-        return waitForElementToBeVisible(allItemsLink).isDisplayed()
-                && waitForElementToBeVisible(aboutLink).isDisplayed()
-                && waitForElementToBeVisible(logoutLink).isDisplayed()
-                && waitForElementToBeVisible(resetAppStateLink).isDisplayed()
-                && waitForElementToBeVisible(closeMenuButton).isDisplayed();
+        return isDisplayed(allItemsLink)
+                && isDisplayed(aboutLink)
+                && isDisplayed(logoutLink)
+                && isDisplayed(resetAppStateLink)
+                && isDisplayed(closeMenuButton);
     }
 
     public void clickAllItems() {
         openMenu();
-        waitForElementToBeClickable(allItemsLink).click();
+        click(allItemsLink);
     }
 
     public String getAboutHref() {
         openMenu();
-        return waitForElementToBeVisible(aboutLink).getAttribute("href");
+        return getAttribute(aboutLink, "href");
     }
 
     public void clickAbout() {
         openMenu();
-        waitForElementToBeClickable(aboutLink).click();
+        click(aboutLink);
     }
 
     public void clickLogout() {
         openMenu();
-        waitForElementToBeClickable(logoutLink).click();
+        click(logoutLink);
     }
 
     public void clickResetAppState() {
         openMenu();
-        waitForElementToBeClickable(resetAppStateLink).click();
+        click(resetAppStateLink);
     }
 
     public void expandDynamicCatalog() {
-        waitForElementToBeClickable(dynamicCatalogButton).click();
+        click(dynamicCatalogButton);
     }
 
     public boolean areDynamicCatalogSubLinksDisplayed() {
-        return waitForElementToBeVisible(lazyLoadLink).isDisplayed()
-                && waitForElementToBeVisible(spinnerLink).isDisplayed()
-                && waitForElementToBeVisible(sliderLink).isDisplayed();
+        return isDisplayed(lazyLoadLink)
+                && isDisplayed(spinnerLink)
+                && isDisplayed(sliderLink);
     }
 
     public void clickLazyLoad() {
-        waitForElementToBeClickable(lazyLoadLink).click();
+        click(lazyLoadLink);
     }
 
     public void clickSpinner() {
-        waitForElementToBeClickable(spinnerLink).click();
+        click(spinnerLink);
     }
 
     public void clickSlider() {
-        waitForElementToBeClickable(sliderLink).click();
+        click(sliderLink);
     }
 
     public boolean isCartBadgeDisplayed() {
-        return !driver.findElements(cartBadge).isEmpty() && driver.findElement(cartBadge).isDisplayed();
+        return isElementPresentAndDisplayed(cartBadge);
     }
 
     public String getCartBadgeCount() {
-        return waitForElementToBeVisible(cartBadge).getText();
+        return getText(cartBadge);
     }
 
     public boolean isBackpackAddButtonDisplayed() {
-        return waitForElementToBeVisible(addBackpackButton).isDisplayed();
+        return isDisplayed(addBackpackButton);
     }
 
     public WebElement getTwitterLink() {
@@ -135,10 +137,6 @@ public class MenuPage extends WaitUtils {
     }
 
     public String getFooterCopyrightText() {
-        return waitForElementToBeVisible(footerCopyright).getText();
-    }
-
-    public MenuPage(WebDriver driver) {
-        super(driver);
+        return getText(footerCopyright);
     }
 }
